@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block body %}
+<form method="post">
+{% for column, f in table.fields.items() %}
+<label><span>{{ f.label }}</span>
+{% if f.type == 'ref' or f.type == 'choice' %}
+<select name="{{ column }}" required>
+{% if f.type == 'ref' %}{% for id, title in lists[column].items() %}<option value="{{ id }}" {{ 'selected' if values.get(column)|string == id|string }}>{{ title }}</option>{% endfor %}
+{% else %}{% for c in f.choices %}<option {{ 'selected' if values.get(column) == c }}>{{ c }}</option>{% endfor %}{% endif %}
+</select>
+{% else %}
+<input type="{{ f.type }}" name="{{ column }}" value="{{ values.get(column, '') }}" {% if f.size %}maxlength="{{ f.size }}" size="40"{% endif %} required>
+{% endif %}
+</label>
+{% endfor %}
+<button>Сохранить</button> <a href="{{ url_for('rows', name=name) }}">Отмена</a>
+</form>
+{% endblock %}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Планер поездки</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f7f7f4;color:#1c2430}
+nav{background:#1f4e79;padding:14px 24px}nav a{color:#fff;margin-right:18px;text-decoration:none}
+nav a.on{font-weight:bold;border-bottom:3px solid #fff}
+main{padding:12px 24px 24px}table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border:1px solid #ccd3dc;padding:8px 12px;text-align:left}th{background:#e8eef5}
+input,select,button{font:inherit;padding:6px 10px}label{display:block;margin:10px 0}
+label span{display:inline-block;width:130px}td form{display:inline;margin-left:12px}
+.error{background:#fde8e8;border:1px solid #d66;padding:10px 14px}
+</style>
+</head>
+<body>
+<nav>{% for key, t in tables.items() %}<a href="{{ url_for('rows', name=key) }}" class="{{ 'on' if key == name }}">{{ t.title }}</a>{% endfor %}</nav>
+<main>
+<h2>{{ table.title }}</h2>
+{% for m in get_flashed_messages() %}<p class="error">{{ m }}</p>{% endfor %}
+{% block body %}{% endblock %}
+</main>
+</body>
+</html>

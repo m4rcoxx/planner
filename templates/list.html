@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block body %}
+<form><input name="q" value="{{ search }}" placeholder="Поиск"> <button>Найти</button>
+<a href="{{ url_for('form', name=name, mode='add') }}">Добавить</a></form><br>
+<table>
+<tr>{% for f in table.fields.values() %}<th>{{ f.label }}</th>{% endfor %}<th>Действия</th></tr>
+{% for row in rows %}
+<tr>{% for cell in row.cells %}<td>{{ cell }}</td>{% endfor %}
+<td><a href="{{ url_for('form', name=name, mode='edit', **row.key) }}">Изменить</a>
+<form method="post" action="{{ url_for('delete', name=name, **row.key) }}" onsubmit="return confirm('Удалить запись?')"><button>Удалить</button></form></td></tr>
+{% endfor %}
+</table>
+{% endblock %}
